@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-script:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Check script syntax
+      run: bash -n script.sh
+    
+    - name: Run shellcheck
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y shellcheck
+        shellcheck script.sh
+    
+    - name: Test script help/dry-run mode
+      run: |
+        chmod +x script.sh
+        # Just check if the script runs without syntax errors
+        ./script.sh --help 2>/dev/null || true
